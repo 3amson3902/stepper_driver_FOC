@@ -1,0 +1,21 @@
+[project]
+name = "lm2103-driver-calc"
+version = "0.1.0"
+description = "Helper calculators for LM2103-based MOSFET gate drivers"
+authors = [
+    { name = "Your Name" },
+]
+requires-python = ">=3.9"
+readme = "calculateor_for_MOS_Driver.md"
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.30",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lm2103_driver_calc"]
