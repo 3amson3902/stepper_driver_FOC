@@ -1,0 +1,132 @@
+{
+  "domain": "cycloidal_drive_design",
+  "type": "rules_and_invariants",
+  "version": "1.0",
+  "scope": "geometry_to_real_world_mapping",
+  "core_invariants": [
+    {
+      "id": "INV-001",
+      "statement": "Ideal cycloidal geometry is kinematic only and is not directly manufacturable."
+    },
+    {
+      "id": "INV-002",
+      "statement": "Final cycloidal disk profiles must deviate from the ideal curve to accommodate pins, bearings, elasticity, and tolerances."
+    },
+    {
+      "id": "INV-003",
+      "statement": "Load distribution after elastic deformation is more important than geometric purity."
+    },
+    {
+      "id": "INV-004",
+      "statement": "Cycloidal drives function as compliant multi-body systems, not rigid mechanisms."
+    }
+  ],
+  "geometry_rules": [
+    {
+      "id": "GEO-001",
+      "rule": "Cycloidal drive profiles are derived from hypocycloid rolling geometry."
+    },
+    {
+      "id": "GEO-002",
+      "rule": "Gear ratio is encoded by frequency difference between pin count and disk lobe count.",
+      "relation": "disk_lobes = pin_count - 1"
+    },
+    {
+      "id": "GEO-003",
+      "rule": "Position of any point on the disk can be expressed as a sum of rotating vectors."
+    },
+    {
+      "id": "GEO-004",
+      "rule": "Phase modulation terms arise from rolling without slip and must be computed geometrically."
+    }
+  ],
+  "pin_contact_rules": [
+    {
+      "id": "PIN-001",
+      "rule": "Pins are physical cylinders or rollers, never geometric points."
+    },
+    {
+      "id": "PIN-002",
+      "rule": "Cycloidal disk profile equals the envelope of pin centers offset inward by pin radius.",
+      "operation": "minkowski_subtraction"
+    },
+    {
+      "id": "PIN-003",
+      "rule": "Pin–disk contact follows Hertzian contact mechanics."
+    },
+    {
+      "id": "PIN-004",
+      "rule": "Initial torque load concentrates on a small subset of pins due to tolerance stack-up."
+    }
+  ],
+  "bearing_rules": [
+    {
+      "id": "BRG-001",
+      "rule": "Eccentric bearing clearance shifts the instantaneous center of rotation."
+    },
+    {
+      "id": "BRG-002",
+      "rule": "The cycloid disk does not follow a perfect rolling path in real operation."
+    },
+    {
+      "id": "BRG-003",
+      "rule": "Bearing stiffness influences load sharing more than tooth profile accuracy."
+    }
+  ],
+  "clearance_rules": [
+    {
+      "id": "CLR-001",
+      "rule": "Clearance must exceed machining tolerance."
+    },
+    {
+      "id": "CLR-002",
+      "rule": "Clearance should scale with expected elastic deflection under load."
+    },
+    {
+      "id": "CLR-003",
+      "rule": "Insufficient clearance causes jamming and heat."
+    },
+    {
+      "id": "CLR-004",
+      "rule": "Excessive clearance causes noise and impact loading."
+    }
+  ],
+  "output_interface_rules": [
+    {
+      "id": "OUT-001",
+      "rule": "Output pin holes deform and ovalize under load."
+    },
+    {
+      "id": "OUT-002",
+      "rule": "Misalignment across disk thickness must be assumed."
+    },
+    {
+      "id": "OUT-003",
+      "rule": "Bushings, crowning, or split disks are required to mitigate output errors."
+    }
+  ],
+  "manufacturing_rules": [
+    {
+      "id": "MFG-001",
+      "rule": "Pure cycloidal curves are difficult to machine accurately."
+    },
+    {
+      "id": "MFG-002",
+      "rule": "Polynomial, spline, or circular-arc approximations are acceptable substitutes."
+    },
+    {
+      "id": "MFG-003",
+      "rule": "Manufacturability improvements usually outweigh minor geometric inaccuracies."
+    }
+  ],
+  "design_priority_order": [
+    "bearing_selection",
+    "load_distribution_after_deformation",
+    "clearance_strategy",
+    "profile_relief_and_compliance",
+    "ideal_geometry_fidelity"
+  ],
+  "system_summary": {
+    "one_line": "Cycloidal drive design is the controlled deviation from ideal cycloidal geometry to achieve uniform load sharing in a compliant, tolerance-limited system."
+  }
+}
