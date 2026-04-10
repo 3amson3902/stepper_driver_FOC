@@ -28,8 +28,8 @@ Repository for a stepper driver project targeting Field-Oriented Control (FOC).
 
 Key components visible in design:
 - **MCU**: STM32F303C8 (ARM Cortex-M4).
-- **PWM Switches**: XR30N06D (likely for H-bridge).
-- **Gate Driver**: LM2103 (likely for driving gate signals).
+- **PWM Switches**: XR30N06D (for H-bridge).
+- **Gate Driver**: LM2103 (for driving gate signals).
 
 ## Getting started
 
