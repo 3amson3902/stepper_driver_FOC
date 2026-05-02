@@ -147,6 +147,10 @@ flowchart LR
 | **Hot-Swap / UVLO** | LM5069MMX-2 | 1 | Input protection, 9 V–26.5 V window |
 | **ORing Controller** | LM5050MKX-1 | 1 | Reverse-current protection |
 | **RS485 Transceiver** | SIT3088EEUA | 1 | Half-duplex RS485 |
+Key components visible in design:
+- **MCU**: STM32F303C8 (ARM Cortex-M4).
+- **PWM Switches**: XR30N06D (for H-bridge).
+- **Gate Driver**: LM2103 (for driving gate signals).
 
 ## Getting started
 
